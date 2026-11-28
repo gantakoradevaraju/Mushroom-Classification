@@ -28,11 +28,16 @@ vis_miss(data)
 # Data Division into train and testing parts
 
 library(caTools)
-set.seed(123)
-s= sample.split(data,SplitRatio = 0.7)
-train=subset(data,s==TRUE)
-test=subset(data,s==FALSE)
 
+# Convert the target variable to a factor
+data$class <- as.factor(data$class)
+
+# Split the rows by class: 70% training and 30% testing
+set.seed(123)
+s <- sample.split(data$class, SplitRatio = 0.7)
+
+train <- subset(data, s == TRUE)
+test <- subset(data, s == FALSE)
 
 
 #    modeling using decission tree
